@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>order</title>
+        <meta name="viewport" content="width=device-width, initile-scale=1.0">
+        <style>
+            body{background-color: #FFF6EA;}
+            main{display: flex;flex-direction: column;height: 100vh;}
+              form{ margin:  auto;width: 500px;padding: 30px; background-color: wheat;border-radius: 20px;}
+              form h2{text-align: center;}
+            form .pag{display:flex; gap: 35px; justify-content: space-between;margin-bottom: 10px;}
+            form .pag div{ display: flex; flex-direction: column;}
+            form input{width: 150px;padding: 8px;}
+            form .sec{display: flex;align-items: center;gap: 10px;margin-top: 5px ;}
+            form .sec h1{flex-shrink: 0;}
+            form .sec select{flex: 1;width: 100px;}
+            form button{text-decoration: none;font-weight: bold;padding: 8px;background-color: #2B1A12;
+              color: white;border-radius: 15px;width: 100%;text-align: center;justify-content: center;outline: none;margin-top: auto;}
+        </style>
+    </head>
+    <body>
+        <main>
+             <form>
+      <h2>Book Your Table</h2>
+      <div class="pag">
+          <div >
+            <label for="a">name</label>
+            <input id="a" type="text" name="name" required placeholder="Your name">
+            </div>
+            <div >
+            <label for="b">phone</label>
+            <input id="b" type="tel" name="number" maxlength="11" required placeholder="Phone number">
+            </div>
+            </div>
+            <div class="pag">
+              <div>
+            <label for="c">Date</label>
+            <input id="c" type="date" name="date" required placeholder="Select date">
+            </div>
+            <div>
+            <label for="d">Time</label>
+            <input id="d" type="time" name="time" required placeholder="Select time">
+        </div>
+      </div>
+          <div class="sec">
+            <h2>Guests:</h2>
+            <select>
+            <option selected disabled hidden>How many people?</option>
+            <option>1 Guests</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5 Guests</option>
+            <option>6 Guests</option>
+            <option>7 Guests</option>
+            <option>8 Guests</option>
+            <option>9 Guests</option>
+            <option>10 Guests</option>
+          </select>
+          </div>
+            <button>Reserve a table</button>
+                  <p id="msg" style="display:none; color: green; font-weight: bold; margin-top: 10px;">
+                 ✅ تم الحجز بنجاح!
+                 </p>
+                 </form>
+        </main>
+        <script>
+  const form = document.querySelector("form");
+  const msg = document.getElementById("msg");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault(); 
+    msg.style.display = "block"; 
+    form.reset(); 
+  });
+</script>
+    </body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>order</title>
+        <meta name="viewport" content="width=device-width, initile-scale=1.0">
+        <style>
+            body{background-color: #FFF6EA;}
+            main{display: flex;flex-direction: column;height: 100vh;}
+              form{ margin:  auto;width: 500px;padding: 30px; background-color: wheat;border-radius: 20px;}
+              form h2{text-align: center;}
+            form .pag{display:flex; gap: 35px; justify-content: space-between;margin-bottom: 10px;}
+            form .pag div{ display: flex; flex-direction: column;}
+            form input{width: 150px;padding: 8px;outline: none;}
+            form .sec{display: flex;align-items: center;gap: 10px;margin-top: 5px ;}
+            form .sec h1{flex-shrink: 0;}
+            form .sec select{flex: 1;width: 100px;}
+            form button{text-decoration: none;font-weight: bold;padding: 8px;background-color: #2B1A12;
+              color: white;border-radius: 15px;width: 100%;text-align: center;justify-content: center;outline: none;margin-top: auto;}
+        </style>
+    </head>
+    <body>
+        <main>
+             <form>
+      <h2>Order now</h2>
+      <div class="pag">
+          <div >
+            <label for="a">name</label>
+            <input id="a" type="text" name="name" required placeholder="Your name">
+            </div>
+            <div >
+            <label for="b">phone</label>
+            <input id="b" type="tel" name="number" maxlength="11" required placeholder="Phone number">
+            </div>
+            </div>
+            <div class="pag">
+              <div>
+            <label for="c">your address</label>
+            <input id="c" type="text" name="adres" required placeholder="Street,Buillding no,Apartment">
+            </div>
+            <div>
+            <label for="d">email</label>
+            <input id="d" type="email" name="email"  placeholder=" اختياري">
+        </div>
+      </div>
+          <div class="sec">
+            <h2>Choose yor coffee:</h2>
+            <select>
+            <option selected disabled hidden>choose</option>
+            <option>Cappuccino</option>
+            <option>Flat White</option>
+            <option>Coffee</option>
+            <option>4 Guests</option>
+            <option>Iced latte</option>
+            <option>Frappuccion</option>
+            <option>Iced latte</option>
+            <option>Cheese Cake</option>
+            <option>Donuts</option>
+            <option>Croissant</option>
+          </select>
+          </div>
+            <button>Reserve a table</button>
+                  <p id="msg" style="display:none; color: green; font-weight: bold; margin-top: 10px;">
+                 ✅ تم الطلب بنجاح!
+                 </p>
+                 </form>
+        </main>
+        <script>
+  const form = document.querySelector("form");
+  const msg = document.getElementById("msg");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault(); 
+    msg.style.display = "block"; 
+    form.reset(); 
+  });
+</script>
+    </body>
+</html>
